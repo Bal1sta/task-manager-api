@@ -1,7 +1,10 @@
 from fastapi import FastAPI
+from app.routers import tasks
 
 app = FastAPI()
 
-@app.get("/")
-def read_root():
-    return {"message": "Task Manager API works"}
+app.include_router(tasks.router)
+
+# @app.get("/")
+# def root():
+#     return {"message": "Hello"}
